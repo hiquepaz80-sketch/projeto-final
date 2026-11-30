@@ -263,3 +263,10 @@ function botao_voltar() {
     redimensionar();
     requestAnimationFrame(quadro);
 })();
+document.querySelectorAll("section").forEach(function (sec) {
+    ["trilha-tl", "trilha-br"].forEach(function (classe) {
+        var span = document.createElement("span");
+        span.className = "trilha " + classe;
+        sec.prepend(span);
+    });
+});

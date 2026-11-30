@@ -58,7 +58,7 @@ footer {
     color: rgb(253, 250, 250);
 }
 
-/* ===== Sections — aparência de placa de circuito ===== */
+/* ===== Sections: aparência de placa de circuito ===== */
 section {
     position: relative;
     width: 500px;
@@ -68,39 +68,81 @@ section {
     border-radius: 8px;
     color: var(--texto-claro);
     scroll-margin-top: 20px;
-    background:
-        var(--trilha-tl) left 0 top 0 / 240px 64px no-repeat,
-        var(--trilha-br) right 0 bottom 0 / 240px 64px no-repeat,
-        rgba(8, 22, 52, 0.82);
+    background: rgba(8, 22, 52, 0.82);
+    /* só o fundo, sem trilhas */
     box-shadow:
         0 0 14px rgba(56, 189, 248, 0.18),
         inset 0 0 28px rgba(56, 189, 248, 0.06);
 }
 
-/* canto superior direito (trilhas espelhadas na horizontal) */
-section::before {
+/* parte comum às 4 trilhas */
+section::before,
+section::after,
+section .trilha {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
     width: 240px;
     height: 64px;
-    background: var(--trilha-tl) no-repeat center / 100% 100%;
-    transform: scaleX(-1);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     pointer-events: none;
+    animation: circuito-pulsa 3s ease-in-out infinite;
 }
 
-/* canto inferior esquerdo (trilhas espelhadas na vertical) */
+/* superior esquerdo */
+section .trilha-tl {
+    top: 0;
+    left: 0;
+    background-image: var(--trilha-tl);
+}
+
+/* superior direito (espelhado na horizontal) */
+section::before {
+    top: 0;
+    right: 0;
+    background-image: var(--trilha-tl);
+    transform: scaleX(-1);
+    animation-delay: 0.75s;
+}
+
+/* inferior direito */
+section .trilha-br {
+    bottom: 0;
+    right: 0;
+    background-image: var(--trilha-br);
+    animation-delay: 1.5s;
+}
+
+/* inferior esquerdo (espelhado na vertical) */
 section::after {
-    content: "";
-    position: absolute;
     bottom: 0;
     left: 0;
-    width: 240px;
-    height: 64px;
-    background: var(--trilha-tl) no-repeat center / 100% 100%;
+    background-image: var(--trilha-tl);
     transform: scaleY(-1);
-    pointer-events: none;
+    animation-delay: 2.25s;
+}
+
+@keyframes circuito-pulsa {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        filter: drop-shadow(0 0 2px #00e5ff);
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #00e5ff) drop-shadow(0 0 16px #00e5ff);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    section::before,
+    section::after,
+    section .trilha {
+        animation: none;
+    }
 }
 
 section li {

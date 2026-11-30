@@ -1,0 +1,422 @@
+/* ==================================================================
+   ESTILO.CSS — versão otimizada (estilo.css + circuito.css juntos)
+   ================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-fundo-escuro: #0a1a3d;
+    --azul-fundo-medio: #173a7a;
+    --azul-fundo-claro: #1f4a96;
+    --texto-claro: #e6f0ff;
+
+    /* Trilhas do canto superior esquerdo (linhas em 90°/45° + bolinhas) */
+    --trilha-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64'%3E%3Cg fill='none' stroke='%234da3ff' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 14H110L128 32H196'/%3E%3Cpath d='M0 28H58L70 40H104'/%3E%3Cpath d='M16 0V38L28 50V58'/%3E%3Cpath d='M150 0V10L160 20H214'/%3E%3Ccircle cx='196' cy='32' r='4' fill='%230b1c3d'/%3E%3Ccircle cx='28' cy='58' r='3' fill='%230b1c3d'/%3E%3Ccircle cx='104' cy='40' r='3' fill='%2338bdf8' stroke='none'/%3E%3Ccircle cx='214' cy='20' r='2.5' fill='%2338bdf8' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Mesmas trilhas giradas 180° (canto inferior direito) */
+    --trilha-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64'%3E%3Cg transform='rotate(180 120 32)' fill='none' stroke='%234da3ff' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 14H110L128 32H196'/%3E%3Cpath d='M0 28H58L70 40H104'/%3E%3Cpath d='M16 0V38L28 50V58'/%3E%3Cpath d='M150 0V10L160 20H214'/%3E%3Ccircle cx='196' cy='32' r='4' fill='%230b1c3d'/%3E%3Ccircle cx='28' cy='58' r='3' fill='%230b1c3d'/%3E%3Ccircle cx='104' cy='40' r='3' fill='%2338bdf8' stroke='none'/%3E%3Ccircle cx='214' cy='20' r='2.5' fill='%2338bdf8' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Rolagem suave ao clicar nos botões do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto-claro);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+        radial-gradient(ellipse at 50% 50%, var(--azul-fundo-claro) 0%, var(--azul-fundo-medio) 40%, var(--azul-fundo-escuro) 100%);
+    background-attachment: fixed;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+header {
+    color: rgb(0, 0, 0);
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    color: rgb(253, 250, 250);
+}
+
+/* ===== Sections: aparência de placa de circuito ===== */
+section {
+    position: relative;
+    width: 500px;
+    margin: 32px auto;
+    padding: 64px 48px;
+    border: 1px solid rgba(77, 163, 255, 0.55);
+    border-radius: 8px;
+    color: var(--texto-claro);
+    scroll-margin-top: 20px;
+    background: rgba(8, 22, 52, 0.82);
+    /* só o fundo, sem trilhas */
+    box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.18),
+        inset 0 0 28px rgba(56, 189, 248, 0.06);
+}
+
+/* parte comum às 4 trilhas */
+section::before,
+section::after,
+section .trilha {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 64px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    animation: circuito-pulsa 3s ease-in-out infinite;
+}
+
+/* superior esquerdo */
+section .trilha-tl {
+    top: 0;
+    left: 0;
+    background-image: var(--trilha-tl);
+}
+
+/* superior direito (espelhado na horizontal) */
+section::before {
+    top: 0;
+    right: 0;
+    background-image: var(--trilha-tl);
+    transform: scaleX(-1);
+    animation-delay: 0.75s;
+}
+
+/* inferior direito */
+section .trilha-br {
+    bottom: 0;
+    right: 0;
+    background-image: var(--trilha-br);
+    animation-delay: 1.5s;
+}
+
+/* inferior esquerdo (espelhado na vertical) */
+section::after {
+    bottom: 0;
+    left: 0;
+    background-image: var(--trilha-tl);
+    transform: scaleY(-1);
+    animation-delay: 2.25s;
+}
+
+@keyframes circuito-pulsa {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        filter: drop-shadow(0 0 2px #00e5ff);
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #00e5ff) drop-shadow(0 0 16px #00e5ff);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    section::before,
+    section::after,
+    section .trilha {
+        animation: none;
+    }
+}
+
+section li {
+    color: var(--texto-claro);
+}
+
+section h1,
+section h2 {
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+section table {
+    border-color: rgba(77, 163, 255, 0.5);
+}
+
+section th,
+section td {
+    border: 1px solid rgba(77, 163, 255, 0.35);
+}
+
+section th {
+    background: rgba(31, 74, 150, 0.6);
+}
+
+/* ===== Menu ===== */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+.menu a {
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.623);
+    transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a:active {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+/* ===== Botões de sistema operacional ===== */
+.botoes-so {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+.botoes-so input[type="button"] {
+    background: white;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.botoes-so input[type="button"]:hover {
+    background: #ddd;
+    transform: translateY(-2px);
+}
+
+/* ===== Textos ===== */
+.titulo {
+    color: #ddd;
+    font-size: 26px;
+    font-weight: normal;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.a {
+    list-style-position: inside;
+    padding-left: 0;
+    text-align: left;
+    color: #38bdf8;
+}
+
+.os {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.aprender_sobre,
+.titulo2,
+.centralizar {
+    text-align: center;
+}
+
+.paragrafos {
+    text-align: justify;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+}
+
+/* ===== Tabela ===== */
+.tabela {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-so {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-so th,
+.tabela-so td {
+    font-size: 0.85rem;
+}
+
+/* ===== Seção de sistema (texto + imagens) ===== */
+.sistema {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 20px;
+    width: 800px;
+}
+
+.sistema_imagens {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: flex-start;
+}
+
+.sistema_imagens img {
+    width: 350px;
+    height: auto;
+}
+
+.sistema_imagens img:first-child,
+.sistema_imagens img:last-child {
+    margin-top: 150px;
+}
+
+.sistema_texto {
+    flex: 1;
+}
+
+/* Imagem de cada sistema (todas com o mesmo estilo) */
+.windows img,
+.macos img,
+.linux img,
+.android img,
+.ios img {
+    width: 55%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.tamanho_section {
+    width: 42.7%;
+}
+
+/* ==================================================================
+   CELULAR (telas até 700px) — todos os ajustes juntos
+   ================================================================== */
+@media (max-width: 700px) {
+
+    /* "background-attachment: fixed" não funciona direito no celular
+       (o iOS ignora). O fundo vira uma camada fixa própria. */
+    body {
+        background: var(--azul-fundo-escuro);
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+            radial-gradient(ellipse at 50% 50%, var(--azul-fundo-claro) 0%, var(--azul-fundo-medio) 40%, var(--azul-fundo-escuro) 100%);
+    }
+
+    section {
+        width: auto;
+        margin: 24px 12px;
+        padding: 56px 20px;
+        background-size: 150px 40px, 150px 40px, auto;
+        overflow-wrap: break-word;
+    }
+
+    section::before,
+    section::after {
+        width: 150px;
+        height: 40px;
+    }
+
+    section img {
+        max-width: 100%;
+    }
+
+    section.tamanho_section {
+        width: auto;
+        max-width: 100%;
+    }
+
+    section.sistema {
+        width: auto;
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 48px 16px;
+    }
+
+    section.sistema .sistema_texto {
+        flex: none;
+        font-size: 0.9rem;
+    }
+
+    section.sistema .sistema_imagens {
+        align-self: auto;
+        align-items: center;
+    }
+
+    section.sistema .sistema_imagens img {
+        width: 80%;
+        height: auto;
+    }
+
+    section.sistema .sistema_imagens img:first-child,
+    section.sistema .sistema_imagens img:last-child {
+        margin-top: 0;
+    }
+
+    .titulo {
+        font-size: 22px;
+    }
+
+    .menu a {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+
+    .botoes-so input[type="button"] {
+        padding: 8px 16px;
+        font-size: 0.95rem;
+    }
+
+    /* Tabela de 6 colunas: mantém largura mínima e rola para o lado */
+    .tabela-so {
+        min-width: 640px;
+    }
+
+    .tabela-so th,
+    .tabela-so td {
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+    }
+}
+
+/* Botões links*/
+a {
+    color: #38bdf8;
+}
